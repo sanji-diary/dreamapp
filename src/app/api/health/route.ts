@@ -1,7 +1,9 @@
 import { db } from "@/lib/db";
 
 /**
- * Deployment check. Shows only whether each setting exists, simple counts and timings:
+ * Deployment check. Vercel also opens it once a day (vercel.json, "crons"), so the database is
+ * used at least daily and Supabase's free plan does not pause it for being quiet.
+ * Shows only whether each setting exists, simple counts and timings:
  * no values, no names, no personal data.
  */
 export async function GET() {

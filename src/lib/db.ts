@@ -161,7 +161,14 @@ async function init(): Promise<Driver> {
 }
 
 function driver(): Promise<Driver> {
-  if (!g.__dreamDb) g.__dreamDb = init();
+  if (!g.__dreamDb) {
+    // A failed start is not kept: the database may simply have been paused (Supabase's free plan
+    // pauses after a quiet week), and the next request should try again once it is back.
+    g.__dreamDb = init().catch((e) => {
+      g.__dreamDb = undefined;
+      throw e;
+    });
+  }
   return g.__dreamDb;
 }
 

@@ -41,6 +41,10 @@ PGLITE_DIR=memory DREAM_SEED=off npx next build
 
 테스트는 파일마다 메모리 데이터베이스를 따로 띄워 메모리를 많이 씁니다(파일당 약 1.5GB, 동시에 3개).
 
+## 데이터베이스 자동 정지 막기
+
+Supabase 무료 요금제는 일주일 동안 쓰이지 않으면 데이터베이스를 멈춥니다(2026년 12월에 두 번 멈춤). 그래서 Vercel이 하루 한 번(한국 시각 새벽 3시쯤) `/api/health`를 열도록 `vercel.json`의 `crons`에 넣었습니다. 그래도 멈춰 있으면 Supabase 관리 화면에서 프로젝트를 **Restore**하면 되고, 데이터는 지워지지 않습니다. 앱은 데이터베이스 연결에 실패해도 그 실패를 붙잡고 있지 않고 다음 요청에서 다시 연결합니다(`src/lib/db.ts`).
+
 ## 환경 변수 (값은 Vercel 설정에만 있음)
 
 `DATABASE_URL`, `SESSION_SECRET`, `KAKAO_REST_API_KEY`, `KAKAO_CLIENT_SECRET`, `ADMIN_INVITE_CODE`, `APP_URL`.
